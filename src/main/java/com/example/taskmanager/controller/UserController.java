@@ -7,8 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -39,7 +37,7 @@ public class UserController {
     public ResponseEntity<ApiResponse<UserDTO>> updateMyProfile(
             @RequestBody UserDTO userDTO,
             Authentication authentication
-            ){
+    ) {
         return ResponseEntity.ok(usersService.updateUserProfile(authentication.getName(), userDTO));
     }
 

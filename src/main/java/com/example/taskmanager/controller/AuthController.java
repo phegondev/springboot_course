@@ -27,7 +27,6 @@ public class AuthController {
         return ResponseEntity.ok(authService.register(regRequest));
     }
 
-
     @PostMapping("/login")
     public ResponseEntity<ApiResponse<?>> login(
             @Valid @RequestBody RegLoginRequest regRequest,
@@ -35,7 +34,5 @@ public class AuthController {
     ) {
         return ResponseEntity.ok(authService.login(regRequest, request));
     }
-
-
 
 }

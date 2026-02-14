@@ -54,7 +54,7 @@ public class SecurityConfig {
 
                 //This is to hgandle logout
                 .logout(logout -> logout
-                        .logoutUrl("/api/auth/loogout")
+                        .logoutUrl("/api/auth/logout")
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")
