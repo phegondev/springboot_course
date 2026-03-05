@@ -1,0 +1,694 @@
+{
+  "info": {
+    "_postman_id": "54dae183-9457-4af5-bed8-5000fc8c7f32",
+    "name": "novabank",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51773126",
+    "_collection_link": "https://go.postman.co/collection/51773126-54dae183-9457-4af5-bed8-5000fc8c7f32?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"denixluma@gmail.com\",\n    \"password\": \"denixluma\",\n    \"firstName\": \"Denix\",\n    \"lastName\": \"Sammy\",\n    \"role\": \"ADMIN\" \n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/register",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "adminLogin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"phegonshow@gmail.com\",\n    \"password\": \"phegonshow\"\n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "customerLogin",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"phegondev@gmail.com\",\n    \"password\": \"phegondev\"\n\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8080/api/auth/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "users",
+      "item": [
+        {
+          "name": "adminapi",
+          "item": [
+            {
+              "name": "seachAUser",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjEwNDA5MSwiZXhwIjoxNzcyMTkwNDkxfQ.6l4VV-d_SibpoJ2Ul9zpetvQXkJaqpt-xnhqvDT_OP4VqMMmFQUG4Qfm12ih8czULznSChirRH3etdXYJaPiqw",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8080/api/users/admin/search?accountNumber=0014052188",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "users",
+                    "admin",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "phegonshow@gmail.com",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "accountNumber",
+                      "value": "0014052188"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getAllUsers",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjEwNDA5MSwiZXhwIjoxNzcyMTkwNDkxfQ.6l4VV-d_SibpoJ2Ul9zpetvQXkJaqpt-xnhqvDT_OP4VqMMmFQUG4Qfm12ih8czULznSChirRH3etdXYJaPiqw",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8081/api/users/admin/all?page=0&size=100",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "users",
+                    "admin",
+                    "all"
+                  ],
+                  "query": [
+                    {
+                      "key": "roleName",
+                      "value": "CUSTOMER",
+                      "type": "text",
+                      "disabled": true
+                    },
+                    {
+                      "key": "page",
+                      "value": "0",
+                      "type": "text"
+                    },
+                    {
+                      "key": "size",
+                      "value": "100",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "getStatitics",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjEwNDA5MSwiZXhwIjoxNzcyMTkwNDkxfQ.6l4VV-d_SibpoJ2Ul9zpetvQXkJaqpt-xnhqvDT_OP4VqMMmFQUG4Qfm12ih8czULznSChirRH3etdXYJaPiqw",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8081/api/users/admin/stats",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "users",
+                    "admin",
+                    "stats"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "updateUserStatus",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjEwNDA5MSwiZXhwIjoxNzcyMTkwNDkxfQ.6l4VV-d_SibpoJ2Ul9zpetvQXkJaqpt-xnhqvDT_OP4VqMMmFQUG4Qfm12ih8czULznSChirRH3etdXYJaPiqw",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8081/api/users/admin/toggle-status/1",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "users",
+                    "admin",
+                    "toggle-status",
+                    "1"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "getMyProfile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjQ5NzY5MywiZXhwIjoxNzcyNTg0MDkzfQ.R2Do1X-PWhgYJniSlqTlBCjLjxm3mKfEdFr8BMniHfA2qZT9m501FDebpWRW6i2tBj38NPi_aKtElPbLIKNqcA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/api/users/me",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "users",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "accounts",
+      "item": [
+        {
+          "name": "adminapi",
+          "item": [
+            {
+              "name": "get-all-accounts",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjMwODg1NywiZXhwIjoxNzcyMzk1MjU3fQ.-6HjZUWp86eK7Tv9Ii5X26ssN5h649TvNp28UNFqUWqYQb_zf2KTM2YjNQH-PAll5aYAfLCrFG3nG3Thzkz9PA",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8081/api/accounts/admin/all?page=0&size=100",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "accounts",
+                    "admin",
+                    "all"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "100"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "change-account-status",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkFETUlOIl0sImlhdCI6MTc3MjEwNDA5MSwiZXhwIjoxNzcyMTkwNDkxfQ.6l4VV-d_SibpoJ2Ul9zpetvQXkJaqpt-xnhqvDT_OP4VqMMmFQUG4Qfm12ih8czULznSChirRH3etdXYJaPiqw",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "url": {
+                  "raw": "localhost:8081/api/accounts/admin/status?accountNumber=0014052188&status=ACTIVE",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8081",
+                  "path": [
+                    "api",
+                    "accounts",
+                    "admin",
+                    "status"
+                  ],
+                  "query": [
+                    {
+                      "key": "accountNumber",
+                      "value": "0014052188"
+                    },
+                    {
+                      "key": "status",
+                      "value": "ACTIVE"
+                    }
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "myAccount",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25zaG93QGdtYWlsLmNvbSIsInJvbGVzIjpbIkNVU1RPTUVSIl0sImlhdCI6MTc3MjU4NzkyOSwiZXhwIjoxNzcyNjc0MzI5fQ.gn2yB7_5UsVKsgG-6geIkUGVj_xIpxG7BG_w6ZQ_bmqQZBk-6N8DabeS-LP0mGAU4e1vFDvN_QQUYyjyDTmnpA",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/accounts/me",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "accounts",
+                "me"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "accountByAccountNumber",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25kZXZAZ21haWwuY29tIiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwiaWF0IjoxNzcyMTA1MDM5LCJleHAiOjE3NzIxOTE0Mzl9.0lr4n5kIIukIWTvcIpNu1k7Qy5TW3qJRM2JXmoWc_gibXpF5rMlAL6stGT-lc5qMOINRE6vM4CWBTU426KmIrQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8081/api/accounts/0064500317",
+              "host": [
+                "localhost"
+              ],
+              "port": "8081",
+              "path": [
+                "api",
+                "accounts",
+                "0064500317"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "transactions",
+      "item": [
+        {
+          "name": "deposit",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkZW5peGx1bWFAZ21haWwuY29tIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzcyNTg3OTQ5LCJleHAiOjE3NzI2NzQzNDl9.s1RpcTtDpuW0gdbM9MNTPLC0xW2Z2QHtW8c0FuDFs7qTnqH0SLiXglws0_rJ9YZ4Na0zbsEiVy83I2ahmLxuDQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"toAccountNumber\": \"0000830402\",\n    \"fromAccountNumber\":\"NOVA_BANK_PRODUCTION_API\",\n    \"amount\": \"15320\",\n    \"description\": \"deposit from production api branch\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/transactions/admin/deposit",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transactions",
+                "admin",
+                "deposit"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "transfer",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJkZW5peGx1bWFAZ21haWwuY29tIiwicm9sZXMiOlsiQURNSU4iXSwiaWF0IjoxNzcyNTg3OTQ5LCJleHAiOjE3NzI2NzQzNDl9.s1RpcTtDpuW0gdbM9MNTPLC0xW2Z2QHtW8c0FuDFs7qTnqH0SLiXglws0_rJ9YZ4Na0zbsEiVy83I2ahmLxuDQ",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fromAccountNumber\":\"0000830402\",\n    \"toAccountNumber\": \"0026652638\",\n    \"amount\": \"1500\",\n    \"description\": \"transfering to my bro for his sch fees\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/transactions/transfer",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transactions",
+                "transfer"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "withdrawal",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25kZXZAZ21haWwuY29tIiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwiaWF0IjoxNzcyMzE0MTk3LCJleHAiOjE3NzI0MDA1OTd9.jaLM26J3i01b97PI07wUwYrOz0i0bB9CpDTvnQ_Y_elTCDWxYdP2R-fUspSp93M2zCR8UpL_G7PGX4_xgAf2Hg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"fromAccountNumber\":\"0064500317\",\n    \"toAccountNumber\":\"VULT\",\n    \"amount\": \"980\",\n    \"description\": \"withdwaing to pay my vacatiion\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "localhost:8080/api/transactions/withdraw",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transactions",
+                "withdraw"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "history",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25kZXZAZ21haWwuY29tIiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwiaWF0IjoxNzcyMzE0MTk3LCJleHAiOjE3NzI0MDA1OTd9.jaLM26J3i01b97PI07wUwYrOz0i0bB9CpDTvnQ_Y_elTCDWxYdP2R-fUspSp93M2zCR8UpL_G7PGX4_xgAf2Hg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/transactions/history/direction?accountNumber=0064500317&direction=DEBIT",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transactions",
+                "history",
+                "direction"
+              ],
+              "query": [
+                {
+                  "key": "accountNumber",
+                  "value": "0064500317"
+                },
+                {
+                  "key": "direction",
+                  "value": "DEBIT"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "byReference",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25kZXZAZ21haWwuY29tIiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwiaWF0IjoxNzcyMzE0MTk3LCJleHAiOjE3NzI0MDA1OTd9.jaLM26J3i01b97PI07wUwYrOz0i0bB9CpDTvnQ_Y_elTCDWxYdP2R-fUspSp93M2zCR8UpL_G7PGX4_xgAf2Hg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/transactions/reference/WID634ba6e4",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transactions",
+                "reference",
+                "WID634ba6e4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "history-by-admin",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJwaGVnb25kZXZAZ21haWwuY29tIiwicm9sZXMiOlsiQ1VTVE9NRVIiXSwiaWF0IjoxNzcyMzE0MTk3LCJleHAiOjE3NzI0MDA1OTd9.jaLM26J3i01b97PI07wUwYrOz0i0bB9CpDTvnQ_Y_elTCDWxYdP2R-fUspSp93M2zCR8UpL_G7PGX4_xgAf2Hg",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "localhost:8080/api/transactions/admin/history/0064500317",
+              "host": [
+                "localhost"
+              ],
+              "port": "8080",
+              "path": [
+                "api",
+                "transactions",
+                "admin",
+                "history",
+                "0064500317"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "health-monitor",
+      "item": [
+        {
+          "name": "health",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
